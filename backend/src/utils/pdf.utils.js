@@ -36,7 +36,7 @@ const generateOrderPDF = async (order, items) => {
 
       // Datos de la empresa (Valores por defecto, idealmente vendrían de configuración)
       const empresa = {
-        nombre: appName.toUpperCase(),
+        nombre: appName,
         ruc: '20600000001', // RUC referencial
         direccion: 'Lima, Perú',
         telefono: '',
@@ -98,7 +98,7 @@ const generateOrderPDF = async (order, items) => {
               {
                 width: '25%',
                 stack: [
-                  { text: appName.toUpperCase(), style: 'logo', alignment: 'center' },
+                  { text: appName, style: 'logo', alignment: 'center' },
                   { text: 'IMPRESION 3D Y DISENO', fontSize: 7, alignment: 'center', margin: [0, 2, 0, 0] }
                 ]
               },

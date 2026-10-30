@@ -1,6 +1,6 @@
 const Setting = require('../modules/settings/setting.model');
 
-const DEFAULT_APP_NAME = 'TEST NOMBRE';
+const DEFAULT_APP_NAME = 'Nova Vam 3D';
 const DEFAULT_FRONTEND_URL = 'http://localhost:4200';
 
 const buildSettingsMap = (settings = []) => settings.reduce((accumulator, setting) => {

@@ -26,7 +26,7 @@ const numeroALetras = (num) => {
 };
 
 const generateOrderPDF = async (order, items) => {
-  const { appName, settingsMap, websiteHost } = await loadAppBranding();
+  const { appName, settingsMap } = await loadAppBranding();
 
   return new Promise((resolve, reject) => {
     try {
@@ -40,8 +40,7 @@ const generateOrderPDF = async (order, items) => {
         ruc: '20600000001', // RUC referencial
         direccion: 'Lima, Perú',
         telefono: '',
-        email: settingsMap.contact_email || process.env.EMAIL_USER || '',
-        web: websiteHost
+        email: settingsMap.contact_email || process.env.EMAIL_USER || ''
       };
 
       // Cálculos
@@ -108,8 +107,7 @@ const generateOrderPDF = async (order, items) => {
                 stack: [
                   { text: empresa.nombre, style: 'companyName', alignment: 'center' },
                   { text: empresa.direccion, fontSize: 8, alignment: 'center' },
-                  { text: `Telf: ${empresa.telefono} | Email: ${empresa.email}`, fontSize: 8, alignment: 'center' },
-                  { text: empresa.web, fontSize: 8, alignment: 'center', color: '#666666' }
+                  { text: `Telf: ${empresa.telefono} | Email: ${empresa.email}`, fontSize: 8, alignment: 'center' }
                 ],
                 margin: [10, 0, 10, 0]
               },
@@ -326,7 +324,7 @@ const generateOrderPDF = async (order, items) => {
             ]
           },
           {
-            text: `Representacion impresa de la Venta Electronica. Consulte su documento en ${websiteHost}`,
+            text: 'Representacion impresa de la Venta Electronica.',
             alignment: 'center',
             fontSize: 7,
             margin: [0, 20, 0, 0],
@@ -387,7 +385,7 @@ const generateOrderPDF = async (order, items) => {
 
 const generateProductQuotationPDF = async (quotation, items) => {
   const quotationItems = Array.isArray(items) ? items : [];
-  const { appName, settingsMap, websiteHost } = await loadAppBranding();
+  const { appName, settingsMap } = await loadAppBranding();
 
   return new Promise((resolve, reject) => {
     try {
@@ -399,8 +397,7 @@ const generateProductQuotationPDF = async (quotation, items) => {
         ruc: '20600000001', // RUC referencial
         direccion: 'Lima, Perú',
         telefono: '',
-        email: settingsMap.contact_email || process.env.EMAIL_USER || '',
-        web: websiteHost
+        email: settingsMap.contact_email || process.env.EMAIL_USER || ''
       };
 
       // Cálculos
@@ -467,8 +464,7 @@ const generateProductQuotationPDF = async (quotation, items) => {
                 stack: [
                   { text: empresa.nombre, style: 'companyName', alignment: 'center' },
                   { text: empresa.direccion, fontSize: 8, alignment: 'center' },
-                  { text: `Telf: ${empresa.telefono} | Email: ${empresa.email}`, fontSize: 8, alignment: 'center' },
-                  { text: empresa.web, fontSize: 8, alignment: 'center', color: '#666666' }
+                  { text: `Telf: ${empresa.telefono} | Email: ${empresa.email}`, fontSize: 8, alignment: 'center' }
                 ],
                 margin: [10, 0, 10, 0]
               },
@@ -680,7 +676,7 @@ const generateProductQuotationPDF = async (quotation, items) => {
             ]
           },
           {
-            text: `Documento informativo generado por ${appName}. Valores expresados en soles. Consulte su cotización en ${websiteHost}`,
+            text: `Documento informativo generado por ${appName}. Valores expresados en soles.`,
             alignment: 'center',
             fontSize: 7,
             margin: [0, 20, 0, 0],

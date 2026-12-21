@@ -19,6 +19,8 @@ const Testimonial = require('./testimonials/testimonial.model');
 const HomeBanner = require('./home-banners/home-banner.model');
 const Coupon = require('./coupons/coupon.model');
 const ProductReview = require('./product-reviews/product-review.model');
+const Quotation = require('./quotations/quotation.model');
+const QuotationItem = require('./quotations/quotation-item.model');
 
 // Role-Permission associations (Many-to-Many)
 if (!Role.associations.permissions) {
@@ -111,6 +113,16 @@ Product.belongsToMany(User, {
   as: 'favoritedBy'
 });
 
+// Quotation Associations
+Quotation.belongsTo(User, { foreignKey: 'usuario_id', as: 'user' });
+User.hasMany(Quotation, { foreignKey: 'usuario_id', as: 'quotations' });
+
+Quotation.hasMany(QuotationItem, { foreignKey: 'cotizacion_id', as: 'items' });
+QuotationItem.belongsTo(Quotation, { foreignKey: 'cotizacion_id', as: 'quotation' });
+
+QuotationItem.belongsTo(Product, { foreignKey: 'producto_id', as: 'product' });
+Product.hasMany(QuotationItem, { foreignKey: 'producto_id', as: 'quotation_items' });
+
 module.exports = { 
   User, 
   Role, 
@@ -132,5 +144,7 @@ module.exports = {
   Testimonial,
   HomeBanner,
   Coupon,
-  ProductReview
+  ProductReview,
+  Quotation,
+  QuotationItem
 };

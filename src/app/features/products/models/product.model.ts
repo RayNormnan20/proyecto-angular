@@ -112,3 +112,19 @@ export interface BulkImportResult {
   updatedProducts: BulkImportUpdatedProduct[];
   errors: BulkImportError[];
 }
+
+export interface ProductQuotationItem {
+  product_id: number;
+  quantity: number;
+}
+
+export interface ProductQuotationRequest {
+  customer_type: 'occasional' | 'registered';
+  user_id?: number;
+  customer_name?: string;
+  customer_email?: string;
+  customer_phone?: string;
+  customer_address?: string;
+  items: ProductQuotationItem[];
+  notes?: string;
+}

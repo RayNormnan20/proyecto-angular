@@ -19,6 +19,7 @@ import { CategoryFormComponent } from './features/categories/pages/category-form
 import { BrandListComponent } from './features/brands/pages/brand-list/brand-list.component';
 import { BrandFormComponent } from './features/brands/pages/brand-form/brand-form.component';
 import { OrdersListComponent } from './features/dashboard/pages/orders-list/orders-list.component';
+import { QuotationListComponent } from './features/quotations/pages/quotation-list/quotation-list.component';
 import { PaymentSettingsComponent } from './features/dashboard/pages/payment-settings/payment-settings.component';
 import { CouponSettingsComponent } from './features/dashboard/pages/coupon-settings/coupon-settings.component';
 import { ShippingSettingsComponent } from './features/dashboard/pages/shipping-settings/shipping-settings.component';
@@ -94,6 +95,8 @@ export const routes: Routes = [
       { path: 'brands', component: BrandListComponent },
       // Pedidos
       { path: 'orders', component: OrdersListComponent },
+      // Cotizaciones
+      { path: 'quotations', component: QuotationListComponent },
       // Configuración Pagos
       { path: 'payment-settings', component: PaymentSettingsComponent },
       { path: 'coupon-settings', component: CouponSettingsComponent },

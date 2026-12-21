@@ -8,6 +8,8 @@ export interface User {
   nombre: string;
   apellidos?: string;
   email: string;
+  telefono?: string;
+  direccion?: string;
   role: { id_rol: number; nombre: string } | null;
   rol_id?: number;
   estado: 'activo' | 'suspendido' | 'inactivo';
